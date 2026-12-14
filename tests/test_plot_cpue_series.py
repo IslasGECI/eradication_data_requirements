@@ -35,6 +35,16 @@ def test_plot_cumulative_series_cpue():
     obtained_cumulative_cpue_xtick_labels_rotation = obtained[1].get_xticklabels()[0].get_rotation()
     assert obtained_cumulative_cpue_xtick_labels_rotation == 90
 
+    cpue_data_path = "tests/data/cumulative_and_instantaneous_cpue.csv"
+    cpue_df = pd.read_csv(cpue_data_path)
+    cpue_df_indexed = cpue_df.set_index("time")
+    fontsize = 20
+    obtained = plot_cumulative_series_cpue(fontsize, cpue_df_indexed)
+    mpl.pyplot.savefig("prueba.png")
+    expected_xticklabel = "Jan 2022"
+    obtained_xticklabel = obtained[0].get_xticklabels()[0].get_text()
+    assert obtained_xticklabel == expected_xticklabel
+
 
 def test_plot_yearly_cpue():
     cpue_data_path = "tests/data/processed_yearly_cpue_for_plot.csv"

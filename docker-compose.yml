@@ -7,6 +7,14 @@ services:
     command: bash
     volumes:
       - $PWD:/workdir
+  islasgeci_dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: islasgeci/eradication_data_requirements_dev:latest
+    command: bash
+    volumes:
+      - $PWD:/workdir
   external_erd_api:
     image: islasgeci/eradication_data_requirements:latest
     entrypoint: ["uvicorn", "eradication_data_requirements.api:api", "--host", "0.0.0.0", "--port", "10000"]
